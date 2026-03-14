@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+{% block title %}Detalle Pedido #{{ pedido.id_pedido }}{% endblock %}
+
+{% block content %}
+<div class="bg-white border border-purple-200 shadow-sm rounded-lg p-6 mb-5">
+    <div class="flex items-center justify-between mb-5">
+        <h2 class="font-bold text-xl text-purple-900">Detalle del Pedido #{{ pedido.id_pedido }}</h2>
+        <a href="{{ url_for('pedidos.lista') }}"
+           class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-medium px-5 py-2 rounded-md transition-colors shadow-sm text-sm">
+            Volver
+        </a>
+    </div>
+
+    <!-- Datos cliente -->
+    <div class="flex flex-wrap gap-6 mb-6 bg-purple-50 border border-purple-100 rounded-lg p-5">
+        <div><span class="font-semibold text-purple-900">Cliente:</span> <span class="text-gray-700">{{ pedido.cliente.nombre }}</span></div>
+        <div><span class="font-semibold text-purple-900">Direccion:</span> <span class="text-gray-700">{{ pedido.cliente.direccion }}</span></div>
+        <div><span class="font-semibold text-purple-900">Telefono:</span> <span class="text-gray-700">{{ pedido.cliente.telefono }}</span></div>
+        <div><span class="font-semibold text-purple-900">Fecha:</span> <span class="text-gray-700">{{ pedido.fecha.strftime('%d/%m/%Y') }}</span></div>
+    </div>
+
+    <!-- Detalle pizzas -->
+    <table class="w-full text-sm text-left border border-gray-200 rounded-md overflow-hidden mb-4">
+        <thead>
+            <tr class="bg-purple-50 text-purple-900 border-b border-gray-200">
+                <th class="px-3 py-2 font-semibold">Tamano</th>
+                <th class="px-3 py-2 font-semibold">Ingredientes</th>
+                <th class="px-3 py-2 font-semibold">Precio Unit.</th>
+                <th class="px-3 py-2 font-semibold">Cantidad</th>
+                <th class="px-3 py-2 font-semibold">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in pedido.detalles %}
+            <tr class="border-b border-gray-100 hover:bg-purple-50/50 transition-colors">
+                <td class="px-3 py-2 text-gray-700">{{ d.pizza.tamano }}</td>
+                <td class="px-3 py-2 text-gray-700">{{ d.pizza.ingredientes }}</td>
+                <td class="px-3 py-2 text-gray-700">${{ "%.2f"|format(d.pizza.precio) }}</td>
+                <td class="px-3 py-2 text-gray-700 font-medium">{{ d.cantidad }}</td>
+                <td class="px-3 py-2 font-semibold text-purple-700">${{ "%.2f"|format(d.subtotal) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="bg-purple-100/50 font-bold text-purple-900 border-t border-gray-200">
+                <td colspan="4" class="px-3 py-3 text-right">Total:</td>
+                <td class="px-3 py-3 text-lg">${{ "%.2f"|format(pedido.total) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+{% block title %}Pedidos{% endblock %}
+
+{% block content %}
+<div class="bg-white border border-purple-200 shadow-sm rounded-lg p-6 mb-5">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-xl text-purple-900">Lista de Pedidos</h2>
+        <a href="{{ url_for('pedidos.index') }}"
+           class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-5 py-2 rounded-md transition-colors shadow-sm">
+            Nuevo Pedido
+        </a>
+    </div>
+
+    <table class="w-full text-sm text-left border border-gray-200 rounded-md overflow-hidden mb-4">
+        <thead>
+            <tr class="bg-purple-50 text-purple-900 border-b border-gray-200">
+                <th class="px-3 py-2 font-semibold">ID</th>
+                <th class="px-3 py-2 font-semibold">Cliente</th>
+                <th class="px-3 py-2 font-semibold">Direccion</th>
+                <th class="px-3 py-2 font-semibold">Telefono</th>
+                <th class="px-3 py-2 font-semibold">Fecha</th>
+                <th class="px-3 py-2 font-semibold">Total</th>
+                <th class="px-3 py-2 font-semibold">Detalle</th>
+            </tr>
+        </thead>
+            <tbody>
+            {% if pedidos %}
+            {% for p in pedidos %}
+            <tr class="border-b border-gray-100 hover:bg-purple-50/50 transition-colors">
+                <td class="px-3 py-2 text-gray-700 font-medium">#{{ p.id_pedido }}</td>
+                <td class="px-3 py-2 text-gray-700">{{ p.cliente.nombre }}</td>
+                <td class="px-3 py-2 text-gray-700">{{ p.cliente.direccion }}</td>
+                <td class="px-3 py-2 text-gray-700">{{ p.cliente.telefono }}</td>
+                <td class="px-3 py-2 text-gray-700">{{ p.fecha.strftime('%d/%m/%Y') }}</td>
+                <td class="px-3 py-2 font-semibold text-purple-700">${{ "%.2f"|format(p.total) }}</td>
+                <td class="px-3 py-2">
+                    <a href="{{ url_for('pedidos.detalle', id_pedido=p.id_pedido) }}"
+                       class="text-purple-600 hover:text-purple-800 hover:underline font-medium">Ver</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="7" class="px-4 py-8 text-center text-gray-400 bg-gray-50/50 italic">No hay pedidos registrados.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% macro render_checkbox(field) %}
+
+<div class="flex items-center gap-2 mb-1">
+    {{ field(id=field.id, class="accent-blue-700") }}
+    <label for="{{ field.id }}" class="text-sm cursor-pointer">{{ field.label.text }}</label>
+</div>
+{% endmacro %}
+
+{% macro render_errors(field) %}
+{% for error in field.errors %}
+<span class="text-red-600 text-xs block">{{ error }}</span>
+{% endfor %}
+{% endmacro %}
